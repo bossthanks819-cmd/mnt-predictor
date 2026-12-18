@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>MNT PREDICTOR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:#10233e;border-bottom:1px solid #243b59}
+.logo{font-size:25px;font-weight:900;color:#35d68b}
+header p{color:#9aadc5;font-size:12px}
+main{padding:18px;max-width:650px;margin:auto}
+h2{font-size:20px}
+.welcome{background:linear-gradient(130deg,#123d40,#12305b);padding:22px;border-radius:16px;margin-bottom:22px}
+.welcome h2{font-size:24px}
+.tag{color:#35d68b;font-size:12px;font-weight:bold}
+.card{background:#10233e;padding:17px;border-radius:13px;margin:12px 0;border:1px solid #263c59}
+.card p{color:#a9bbd0;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#10233e;padding:16px;border-radius:12px}
+.stat strong{display:block;color:#35d68b;font-size:21px}
+button{border:0;border-radius:9px;padding:12px;background:#27c981;color:#061b18;font-weight:bold}
+nav{display:flex;justify-content:space-around;gap:5px;background:#10233e;padding:12px 3px;position:sticky;bottom:0}
+nav button{background:transparent;color:#b8c9db;padding:10px 7px;font-size:12px}
+nav button.active{color:#35d68b;background:#1c3850}
+.page{display:none}
+.page.active{display:block}
+.muted{color:#9aadc5;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚽ MNT PREDICTOR</div>
+<p>FOOTBALL INTELLIGENCE • ANALYSES & PRÉDICTIONS</p>
+</header>
+<main>
+<section id="accueil" class="page active">
+<div class="welcome">
+<span class="tag">BIENVENUE</span>
+<h2>Le football analysé intelligemment.</h2>
+<p>Découvre les matchs et les analyses de MNT PREDICTOR.</p>
+</div>
+<h2>Tableau de bord</h2>
+<div class="grid">
+<div class="stat"><strong>0</strong><span>Matchs analysés</span></div>
+<div class="stat"><strong>0</strong><span>Prédictions</span></div>
+</div>
+<h2>Nos services</h2>
+<div class="card">⚽ <b>Matchs du jour</b><p>Découvre les rencontres disponibles.</p></div>
+<div class="card">🤖 <b>Analyses IA</b><p>Des probabilités calculées à partir des statistiques.</p></div>
+<div class="card">🏆 <b>Top 5</b><p>Les cinq analyses les plus intéressantes.</p></div>
+</section>
+
+<section id="matchs" class="page">
+<h2>⚽ Matchs du jour</h2>
+<div class="card">
+<b>Aucun match connecté pour le moment</b>
+<p>La connexion à une source de données football sera ajoutée dans une prochaine étape.</p>
+</div>
+</section>
+
+<section id="predictions" class="page">
+<h2>🤖 Prédictions IA</h2>
+<div class="card">
+<b>Moteur de prédiction</b>
+<p>Le moteur statistique sera connecté aux données réelles des équipes avant de produire des probabilités.</p>
+</div>
+</section>
+
+<section id="top" class="page">
+<h2>🏆 Top 5 du jour</h2>
+<div class="card">
+<p>Les cinq meilleures sélections apparaîtront ici après connexion des données et calcul des probabilités.</p>
+</div>
+</section>
+
+<section id="historique" class="page">
+<h2>📊 Historique</h2>
+<div class="card">
+<p>Les prédictions et leurs résultats seront enregistrés ici pour mesurer les performances réelles.</p>
+</div>
+</section>
+</main>
+<nav>
+<button class="active" onclick="showPage('accueil',this)">Accueil</button>
+<button onclick="showPage('matchs',this)">Matchs</button>
+<button onclick="showPage('predictions',this)">IA</button>
+<button onclick="showPage('top',this)">Top 5</button>
+<button onclick="showPage('historique',this)">Historique</button>
+</nav>
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+window.scrollTo(0,0);
+}
+</script>
+</body>
+  </html>
+  
